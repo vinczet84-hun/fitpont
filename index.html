@@ -1695,6 +1695,10 @@ App.hooks.onProfileChanged.push((p, ch) => { if (ch.trainingChanged) Trainer.reg
 .shop-item.on .nm{text-decoration:line-through;color:var(--muted)}
 .shop-item .shop-price{color:var(--muted);font-size:12px;min-width:66px;text-align:right;font-variant-numeric:tabular-nums}
 .shop-cat .sub-tot{float:right;font-size:13px;color:var(--text-2);font-weight:650}
+.serv-seg{min-width:min(100%,260px)}
+.mslide{margin-top:6px}
+.mslide .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.serv-seg button{padding:9px 10px}
 .budget-seg{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr)}
 @media (max-width:560px){.budget-seg{grid-template-columns:repeat(2,1fr)}}
 .budget-seg button{padding:9px 10px;font-size:13.5px}
@@ -1877,6 +1881,30 @@ const RECIPES = [
   { id: 'l14', slot: 'lunch', name: 'Tepsis csirkecomb krumplival', min: 50, ing: [['csirkecomb', 150], ['burgonya', 250], ['hagyma', 40], ['répa', 80], ['napraforgóolaj', 10]], steps: ['A burgonyát, répát és hagymát vágd cikkekre, forgasd össze olajjal és fűszerekkel.', 'Tedd rá a fűszerezett csirkecombot.', '200 °C-on süsd 40–45 percig.'] },
   { id: 'd13', slot: 'dinner', name: 'Káposztás tészta', min: 30, ing: [['tészta', 90], ['káposzta', 200], ['napraforgóolaj', 10], ['cukor', 3]], steps: ['A káposztát reszeld le, sózd be, 10 perc múlva nyomkodd ki.', 'Az olajon a cukrot karamellizáld, majd pirítsd rajta aranybarnára a káposztát.', 'Keverd össze a kifőtt tésztával, borsozd meg.'] },
   { id: 'd14', slot: 'dinner', name: 'Babos-kukoricás tortilla', min: 15, ing: [['tortilla', 60], ['vörösbab', 120], ['kukorica', 50], ['paradicsom', 80], ['trappista', 20], ['hagyma', 20]], steps: ['A babot kukoricával, hagymával és fűszerekkel melegítsd át, villával kicsit törd össze.', 'A tortillára halmozd, tegyél rá paradicsomot és reszelt sajtot.', 'Hajtsd félbe, serpenyőben pirítsd meg mindkét oldalát.'] },
+  /* Húsos, hétköznapi ételek – hogy szinte minden napra jusson hús, ha a keret engedi */
+  { id: 'b13', slot: 'breakfast', name: 'Sonkás-tojásos szendvics', min: 8, ing: [['tkkenyér', 70], ['sonka', 40], ['tojás', 60], ['paradicsom', 60], ['vaj', 5]], steps: ['A tojást főzd keményre (9 perc), szeleteld fel.', 'A vajas kenyérre tegyél sonkát, tojást és paradicsomot.'] },
+  { id: 'b14', slot: 'breakfast', name: 'Virslis tojásrántotta', min: 10, ing: [['tojás', 120], ['virsli', 50], ['paprika', 60], ['napraforgóolaj', 5], ['kenyér', 50]], steps: ['A felkarikázott virslit és paprikát pirítsd meg az olajon.', 'Öntsd rá a felvert tojást, kevergetve süsd készre.', 'Kenyérrel tálald.'] },
+  { id: 'b15', slot: 'breakfast', name: 'Túrós-banános zabpalacsinta', min: 15, ing: [['zabpehely', 50], ['tojás', 60], ['túró', 80], ['banán', 80], ['napraforgóolaj', 5]], steps: ['A zabpelyhet, tojást és túrót turmixold simára.', 'Kevés olajon süss belőle 3–4 kis palacsintát.', 'Szeletelt banánnal tálald.'] },
+  { id: 's10', slot: 'snack', name: 'Sonkás rizskeksz uborkával', min: 3, ing: [['rizskeksz', 20], ['sonka', 40], ['uborka', 60]], steps: ['A rizskekszre tegyél sonkát és uborkakarikákat.'] },
+  { id: 's11', slot: 'snack', name: 'Túró almával', min: 3, ing: [['túró', 120], ['alma', 120]], steps: ['Az almát kockázd fel, keverd a túróhoz, szórd meg fahéjjal.'] },
+  { id: 's12', slot: 'snack', name: 'Joghurt banánnal', min: 2, ing: [['joghurt', 150], ['banán', 100]], steps: ['A joghurtra szeleteld rá a banánt.'] },
+  { id: 'l15', slot: 'lunch', name: 'Csirkepaprikás galuskával', min: 45, ing: [['csirkecomb', 160], ['hagyma', 40], ['paprika', 40], ['tejföl', 30], ['liszt', 70], ['tojás', 30], ['napraforgóolaj', 10]], steps: ['A hagymát pirítsd meg, szórd meg pirospaprikával, add hozzá a csirkét és a paprikát, kevés vízzel párold 30 percig.', 'A lisztből, tojásból, sóból és kevés vízből keverj galuskatésztát, szaggasd forrásban lévő vízbe.', 'A szaftot tejföllel húzd be, galuskával tálald.'] },
+  { id: 'l16', slot: 'lunch', name: 'Sertéspörkölt főtt burgonyával', min: 75, ing: [['sertéskaraj', 150], ['hagyma', 60], ['paprika', 40], ['paradicsom', 40], ['burgonya', 250], ['napraforgóolaj', 10]], steps: ['A hagymát pirítsd üvegesre, szórd meg pirospaprikával.', 'Add hozzá a kockázott húst, paprikát, paradicsomot, kevés vízzel lassan párold 60 percig.', 'Sós vízben főtt burgonyával tálald.'] },
+  { id: 'l17', slot: 'lunch', name: 'Darált húsos rakott tészta', min: 40, ing: [['tészta', 80], ['daráltsertés', 100], ['passata', 120], ['hagyma', 30], ['trappista', 20]], steps: ['A hagymát és a darált húst pirítsd meg, öntsd fel passatával, főzd 10 percig.', 'Keverd össze a kifőtt tésztával, tedd tepsibe, szórd meg sajttal.', '200 °C-on süsd 15 percig.'] },
+  { id: 'l18', slot: 'lunch', name: 'Gombás-tejfölös csirkés tészta', min: 25, ing: [['tészta', 80], ['csirkemell', 120], ['gomba', 100], ['tejföl', 30], ['hagyma', 20], ['olívaolaj', 5]], steps: ['A csíkokra vágott csirkét pirítsd meg, add hozzá a hagymát és a gombát.', 'Párold 5 percig, majd keverd bele a tejfölt.', 'A kifőtt tésztával forgasd össze.'] },
+  { id: 'l19', slot: 'lunch', name: 'Fasírt krumplipürével', min: 40, ing: [['daráltsertés', 130], ['tojás', 25], ['kenyér', 20], ['hagyma', 20], ['burgonya', 250], ['tej', 50], ['vaj', 5], ['napraforgóolaj', 10]], steps: ['A darált húst keverd össze tojással, beáztatott kenyérrel, reszelt hagymával, fűszerekkel.', 'Formázz pogácsákat, és kevés olajon süsd ki őket.', 'A főtt burgonyát törd össze meleg tejjel és vajjal.'] },
+  { id: 'l20', slot: 'lunch', name: 'Csirkemell rizi-bizivel', min: 25, ing: [['csirkemell', 150], ['rizs', 70], ['zöldborsó', 60], ['napraforgóolaj', 10]], steps: ['A rizst kevés olajon üvegesítsd, öntsd fel kétszeres vízzel, főzd 15 percig; az utolsó 5 percben add hozzá a borsót.', 'A fűszerezett csirkemellet süsd meg oldalanként 5–6 percig.'] },
+  { id: 'l21', slot: 'lunch', name: 'Babgulyás', min: 60, ing: [['sertéskaraj', 100], ['vörösbab', 150], ['burgonya', 120], ['répa', 60], ['hagyma', 40], ['paprika', 30], ['napraforgóolaj', 5]], steps: ['A hagymát pirítsd meg, add hozzá a kockázott húst és pirospaprikát, öntsd fel vízzel, főzd 30 percig.', 'Add hozzá a répát, burgonyát és paprikát, főzd puhára.', 'A végén tedd bele a babot, forrald össze.'] },
+  { id: 'l22', slot: 'lunch', name: 'Pulykaragu zöldséges bulgurral', min: 30, ing: [['pulykamell', 140], ['bulgur', 60], ['cukkini', 100], ['paprika', 60], ['hagyma', 30], ['olívaolaj', 10]], steps: ['A bulgurt áztasd forró vízben 15 percig.', 'A pulykát és a hagymát pirítsd meg, add hozzá a zöldségeket, párold 8 percig.', 'A bulgurral tálald.'] },
+  { id: 'l23', slot: 'lunch', name: 'Kolbászos lecsó rizzsel', min: 30, ing: [['paprika', 200], ['paradicsom', 120], ['hagyma', 50], ['kolbász', 30], ['rizs', 60], ['napraforgóolaj', 10]], steps: ['A hagymát és a karikázott kolbászt pirítsd meg.', 'Add hozzá a felcsíkozott paprikát, majd a paradicsomot, párold 15 percig.', 'Rizzsel tálald.'] },
+  { id: 'd15', slot: 'dinner', name: 'Sült csirkecomb párolt káposztával', min: 45, ing: [['csirkecomb', 150], ['káposzta', 200], ['hagyma', 30], ['burgonya', 150], ['napraforgóolaj', 10]], steps: ['A csirkecombot fűszerezd, és 200 °C-on süsd 35 percig.', 'A hagymán párold meg a csíkozott káposztát köménnyel 15 percig.', 'Főtt burgonyával tálald.'] },
+  { id: 'd16', slot: 'dinner', name: 'Sonkás rakott krumpli', min: 50, ing: [['burgonya', 250], ['tojás', 60], ['sonka', 50], ['tejföl', 40], ['vaj', 5]], steps: ['A héjában főtt burgonyát és a kemény tojást karikázd fel.', 'Rétegezd tepsibe a sonkával, rétegenként tejföllel.', '180 °C-on süsd 25 percig.'] },
+  { id: 'd17', slot: 'dinner', name: 'Chili con carne rizzsel', min: 35, ing: [['daráltmarha', 110], ['vörösbab', 100], ['passata', 120], ['kukorica', 40], ['hagyma', 30], ['rizs', 50], ['olívaolaj', 5]], steps: ['A hagymát és a darált húst pirítsd meg, fűszerezd chilivel, köménnyel.', 'Öntsd fel a passatával, főzd 15 percig, add hozzá a babot és a kukoricát.', 'Rizzsel tálald.'] },
+  { id: 'd18', slot: 'dinner', name: 'Pulykás wrap', min: 15, ing: [['tortilla', 60], ['pulykamell', 110], ['saláta', 40], ['paradicsom', 60], ['uborka', 50], ['joghurt', 40]], steps: ['A pulykát csíkozd fel, fűszerezd, és süsd meg.', 'A tortillára tegyél salátát, zöldséget, húst, joghurtos öntetet.', 'Tekerd fel szorosan.'] },
+  { id: 'd19', slot: 'dinner', name: 'Sertésszelet tepsis zöldségekkel', min: 40, ing: [['sertéskaraj', 140], ['burgonya', 200], ['cukkini', 100], ['paprika', 60], ['olívaolaj', 10]], steps: ['A zöldségeket kockázd fel, forgasd össze olajjal, fűszerekkel.', 'Tedd rá a fűszerezett karajszeleteket.', '200 °C-on süsd 30–35 percig.'] },
+  { id: 'd20', slot: 'dinner', name: 'Csirkés quesadilla', min: 15, ing: [['tortilla', 60], ['csirkemell', 100], ['trappista', 25], ['paprika', 60], ['kukorica', 30]], steps: ['A csirkét csíkozd fel és pirítsd meg a paprikával.', 'A tortilla felére tedd a tölteléket és a sajtot, hajtsd félbe.', 'Száraz serpenyőben mindkét oldalát pirítsd meg.'] },
+  { id: 'd21', slot: 'dinner', name: 'Makrélás krumplisaláta', min: 25, ing: [['makréla', 100], ['burgonya', 200], ['hagyma', 20], ['joghurt', 50], ['uborka', 60]], steps: ['A burgonyát főzd meg héjában, hűtsd ki és kockázd fel.', 'Keverd össze a hagymával, uborkával, joghurttal, mustárral.', 'Tedd rá a darabolt makrélát.'] },
+  { id: 'd22', slot: 'dinner', name: 'Virslis-paprikás tészta', min: 20, ing: [['tészta', 80], ['virsli', 60], ['paprika', 80], ['passata', 80], ['hagyma', 20], ['napraforgóolaj', 5]], steps: ['A hagymát, paprikát és a karikázott virslit pirítsd meg.', 'Öntsd fel passatával, főzd 5 percig.', 'Keverd össze a kifőtt tésztával.'] },
 ];
 const MEAL_SLOTS = [
   { k: 'breakfast', name: 'Reggeli', share: .25, type: 'breakfast' }, { k: 'snack1', name: 'Tízórai', share: .10, type: 'snack' },
@@ -1891,39 +1919,71 @@ const Nutri = {
   M: () => Storage.get(Storage.KEYS.meals),
   saveM: m => Storage.set(Storage.KEYS.meals, m),
   foods() { return BASE_FOODS.concat((this.N().customFoods || []).map(f => Object.assign({ custom: true, flags: '', piece: null, price: 0 }, f))); },
-  food(id) { return this.foods().find(f => f.id === id) || null; },
+  food(id) { return this._fmap ? (this._fmap.get(id) || null) : (this.foods().find(f => f.id === id) || null); },
   macrosOf(food, g) { const k = g / 100; return { kcal: food.kcal * k, p: food.p * k, c: food.c * k, f: food.f * k }; },
 
   /* ---------- Kalóriacél és makrók (lásd DOKUMENTACIO.md 3. fejezet) ---------- */
   PAL: { 1: 1.375, 2: 1.375, 3: 1.46, 4: 1.55, 5: 1.64, 6: 1.725, 7: 1.8 },
   MACRO_PCT: { lose: { p: 35, c: 35, f: 30 }, muscle: { p: 30, c: 45, f: 25 }, endurance: { p: 20, c: 55, f: 25 }, health: { p: 25, c: 45, f: 30 } },
-  baseTargets(p = Profile.get()) {
+  /* Felhasználói célbeállítások (fitApp_nutrition.goals) – kézi kalóriacél / korrekció, egyéni makróarány */
+  MACRO_PRESETS: {
+    balanced: { name: 'Kiegyensúlyozott', p: 30, c: 40, f: 30 }, highp: { name: 'Magas fehérje', p: 40, c: 35, f: 25 },
+    lowc: { name: 'Alacsony szénhidrát', p: 35, c: 20, f: 45 }, endur: { name: 'Állóképességi', p: 20, c: 55, f: 25 },
+  },
+  goals() { return Object.assign({ kcalMode: 'auto', kcalAdj: 0, kcal: null, bonus: true, macroMode: 'auto', pct: null }, this.N().goals || {}); },
+  saveGoals(g) { const n = this.N(); n.goals = g; this.saveN(n); this.rescaleMealPlan(); },
+  baseTargets(p = Profile.get(), g = this.goals()) {
     const kg = Profile.currentWeight();
     const bmr = 10 * kg + 6.25 * p.heightCm - 5 * p.age + (p.sex === 'male' ? 5 : -161);
     const pal = this.PAL[p.daysPerWeek] || 1.375, tdee = bmr * pal;
     const adj = { lose: -clamp(tdee * .2, 300, 600), muscle: Math.min(tdee * .1, 350), endurance: tdee * .05, health: 0 }[p.goal];
     const floor = Math.max(bmr, p.sex === 'female' ? 1200 : 1500);
-    return { kg, bmr: Math.round(bmr), pal, tdee: Math.round(tdee), adj: Math.round(adj), base: Math.round(Math.max(tdee + adj, floor)) };
+    const autoBase = Math.round(Math.max(tdee + adj, floor));
+    // Felhasználói felülírás: kézi napi cél, vagy az automatikus cél ± korrekcióval (min. 1000 kcal)
+    const manual = g.kcalMode === 'manual' && g.kcal > 0;
+    const base = manual ? Math.round(g.kcal) : Math.max(1000, autoBase + Math.round(g.kcalAdj || 0));
+    return { kg, bmr: Math.round(bmr), pal, tdee: Math.round(tdee), adj: Math.round(adj), autoBase, base, kcalMode: manual ? 'manual' : 'auto', kcalAdj: manual ? 0 : Math.round(g.kcalAdj || 0), custom: base !== autoBase };
   },
   macroSplit(goal, training) {
     const b = this.MACRO_PCT[goal];
     return training ? { p: b.p + 2.5, c: b.c + 5, f: b.f - 7.5 } : { p: b.p - 2.5, c: b.c - 5, f: b.f + 7.5 };
   },
-  targets(k = todayKey()) {
-    const p = Profile.get(), b = this.baseTargets(p);
-    const training = Trainer.isTrainingDay(k);
-    const workoutKcal = Trainer.workoutKcalOn(k);
-    const bonus = Math.round(workoutKcal * .5);
-    const kcal = b.base + bonus;
+  /* Makrók grammban egy adott kalóriára */
+  macroGrams(kcal, p, training, g = this.goals(), kg = Profile.currentWeight()) {
+    if (g.macroMode === 'custom' && g.pct) {
+      // Egyéni arány: pontosan a megadott százalékok, szorítás nélkül
+      const gr = { p: Math.round(kcal * g.pct.p / 400), c: Math.round(kcal * g.pct.c / 400), f: Math.round(kcal * g.pct.f / 900) };
+      return { g: gr, pct: { p: g.pct.p, c: g.pct.c, f: g.pct.f }, custom: true };
+    }
     const raw = this.macroSplit(p.goal, training);
-    // Fehérje: az arány szerinti érték, de testsúlykilogrammonként 1,4 (állóképesség/egészség: 1,2) – 2,2 g közé szorítva;
+    // Fehérje: az arány szerinti érték, de testsúlykilogrammonként 1,6 (állóképesség/egészség: 1,2) – 2,2 g közé szorítva;
     // a fennmaradó energia az eredeti szénhidrát:zsír arányban oszlik el.
-    const pMin = (['lose', 'muscle'].includes(p.goal) ? 1.6 : 1.2) * b.kg, pMax = 2.2 * b.kg;
+    const pMin = (['lose', 'muscle'].includes(p.goal) ? 1.6 : 1.2) * kg, pMax = 2.2 * kg;
     const gp = Math.round(clamp(kcal * raw.p / 400, pMin, pMax));
     const rest = kcal - gp * 4, cShare = raw.c / (raw.c + raw.f);
-    const g = { p: gp, c: Math.round(rest * cShare / 4), f: Math.round(rest * (1 - cShare) / 9) };
-    const pct = { p: Math.round(gp * 4 / kcal * 1000) / 10, c: Math.round(g.c * 4 / kcal * 1000) / 10, f: Math.round(g.f * 9 / kcal * 1000) / 10 };
-    return Object.assign(b, { training, workoutKcal, bonus, kcal, pct, g });
+    const gr = { p: gp, c: Math.round(rest * cShare / 4), f: Math.round(rest * (1 - cShare) / 9) };
+    return { g: gr, pct: { p: Math.round(gp * 4 / kcal * 1000) / 10, c: Math.round(gr.c * 4 / kcal * 1000) / 10, f: Math.round(gr.f * 9 / kcal * 1000) / 10 }, custom: false };
+  },
+  targets(k = todayKey()) {
+    const p = Profile.get(), gs = this.goals(), b = this.baseTargets(p, gs);
+    const training = Trainer.isTrainingDay(k);
+    const workoutKcal = Trainer.workoutKcalOn(k);
+    const bonus = gs.bonus ? Math.round(workoutKcal * .5) : 0;
+    const kcal = b.base + bonus;
+    const m = this.macroGrams(kcal, p, training, gs, b.kg);
+    return Object.assign(b, { training, workoutKcal, bonus, bonusOn: gs.bonus, kcal, pct: m.pct, g: m.g, macroCustom: m.custom });
+  },
+  /* Új kalóriacél után a heti étrend receptjei maradnak, csak az adagok igazodnak */
+  rescaleMealPlan() {
+    const m = this.M(); if (!m.plan || !Profile.exists()) return;
+    const p = Profile.get(), gs = this.goals(), base = this.baseTargets(p, gs), tp = Trainer.getPlan();
+    this.cached(() => m.plan.days.forEach(d => {
+      const pd = tp?.days[d.dow], training = pd?.kind === 'workout';
+      d.training = training;
+      d.targetKcal = base.base + (training && gs.bonus ? Math.round((pd.estKcal || 0) * .5) : 0);
+      d.meals.forEach(ml => { const r = RECIPES.find(x => x.id === ml.recipeId); if (r) ml.factor = this.fitFactor(r, d.targetKcal * SLOTMAP[ml.slot].share); });
+    }));
+    this.saveM(m);
   },
   day(k) { return this.N().days[k] || { entries: [] }; },
   totals(k) {
@@ -1972,89 +2032,139 @@ const Nutri = {
   /* ---------- Költségkeret (lásd DOKUMENTACIO.md 3.6) ---------- */
   costOfG(f, g) { return (f?.price || 0) * g / 1000; },
   recipeCost(r, factor = 1) { return r.ing.reduce((t, [id, g]) => t + this.costOfG(this.food(id), this.scaleG(g, factor)), 0); },
+  /* Adagszám (1–4 fő, a heti étrendnél választható). Ha a profilban megváltozik a háztartás mérete, az az irányadó. */
+  servings() {
+    const m = this.M(), hh = Profile.get()?.householdSize || 1;
+    return m.servings && m.servingsHH === hh ? m.servings : hh;
+  },
+  setServings(n) {
+    const m = this.M(); m.servings = clamp(+n || 1, 1, 8); m.servingsHH = Profile.get()?.householdSize || 1; this.saveM(m);
+    if (this.budget().mode === 'custom') this.regenerateMealPlan(true); // egyéni keretnél a fejenkénti keret változik
+  },
   budget(p = Profile.get()) {
-    const b = this.M().budget || {}, hh = p?.householdSize || 1, mode = BUDGETS[b.mode] ? b.mode : 'free';
+    const b = this.M().budget || {}, hh = this.servings(), mode = BUDGETS[b.mode] ? b.mode : 'free';
     const perDay = mode === 'custom' ? (b.weekly > 0 ? b.weekly / 7 / hh : null) : BUDGETS[mode].perDay;
     return { mode, name: BUDGETS[mode].name, perDay, weekly: perDay ? Math.round(perDay * 7 * hh) : null, customWeekly: b.weekly || null, hh };
   },
   setBudget(mode, weekly) { const m = this.M(); m.budget = { mode, weekly: weekly || m.budget?.weekly || null }; this.saveM(m); return this.regenerateMealPlan(true); },
+  /* Élelmiszer-gyorsítótár: a generálás sokszor kérdezi le ugyanazokat az élelmiszereket */
+  cached(fn) {
+    const own = !this._fmap;
+    if (own) this._fmap = new Map(this.foods().map(f => [f.id, f]));
+    try { return fn(); } finally { if (own) this._fmap = null; }
+  },
+  isMeat(r) { return !!r && r.ing.some(([id]) => (this.food(id)?.flags || '').includes('M')); },
   /* Étrend becsült költsége 1 főre: napi bontás + heti összeg */
   planCost(plan = this.getMealPlan()) {
     const days = plan.days.map(d => d.meals.reduce((t, ml) => { const r = RECIPES.find(x => x.id === ml.recipeId); return t + (r ? this.recipeCost(r, ml.factor) : 0); }, 0));
     return { days, week: sum(days) };
   },
+  meatDays(plan = this.getMealPlan()) { return plan.days.filter(d => d.meals.some(ml => this.isMeat(RECIPES.find(x => x.id === ml.recipeId)))).length; },
   fitFactor(r, kcal) { return +clamp(kcal / this.recipeMacros(r, 1).kcal, .5, 2).toFixed(2); },
 
-  /* ---------- Heti étrend generálása ---------- */
-  generateMealPlan(seed = 1) {
-    const p = Profile.get(), blk = this.dietBlocked(p), base = this.baseTargets(p), rand = rng(seed * 104729 + 17), bud = this.budget(p);
-    const plan = Trainer.getPlan();
-    const pools = {}; ['breakfast', 'snack', 'lunch', 'dinner'].forEach(t => { pools[t] = RECIPES.filter(r => r.slot === t && this.recipeAllowed(r, blk)); });
-    const missing = Object.keys(pools).filter(t => !pools[t].length);
-    const used = new Map();
-    const days = Array.from({ length: 7 }, (_, dw) => {
-      const pd = plan?.days[dw], training = pd?.kind === 'workout';
-      const targetKcal = base.base + (training ? Math.round((pd.estKcal || 0) * .5) : 0);
-      const today = new Set();
-      const meals = MEAL_SLOTS.map(s => {
-        const pool = pools[s.type]; if (!pool.length) return { slot: s.k, recipeId: null, factor: 1 };
-        const slotKcal = targetKcal * s.share, slotBudget = bud.perDay ? bud.perDay * s.share : 0;
-        // Pontszám: ismétlés-büntetés + (keret esetén) a sávra eső keret 90%-a feletti költség büntetése
-        const score = r => (used.get(r.id) || 0) + (today.has(r.id) ? 10 : 0) + rand() * .8 + (slotBudget ? 3 * Math.max(0, this.recipeCost(r, this.fitFactor(r, slotKcal)) / slotBudget - .9) : 0);
-        const r = shuffle(pool, rand).map(x => [x, score(x)]).sort((a, b) => a[1] - b[1])[0][0];
-        used.set(r.id, (used.get(r.id) || 0) + 1); today.add(r.id);
-        return { slot: s.k, recipeId: r.id, factor: this.fitFactor(r, slotKcal) };
+  /* ---------- Heti étrend generálása (lásd DOKUMENTACIO.md 3.6) ----------
+     prev: az előző heti terv – újragenerálásnál ettől eltérő recepteket részesítünk előnyben. */
+  generateMealPlan(seed = 1, prev = null) {
+    return this.cached(() => {
+      const p = Profile.get(), blk = this.dietBlocked(p), base = this.baseTargets(p), rand = rng(seed * 104729 + 17), bud = this.budget(p);
+      const wantMeat = !blk.flags.has('M');
+      const plan = Trainer.getPlan();
+      const pools = {}; ['breakfast', 'snack', 'lunch', 'dinner'].forEach(t => { pools[t] = RECIPES.filter(r => r.slot === t && this.recipeAllowed(r, blk)); });
+      const missing = Object.keys(pools).filter(t => !pools[t].length);
+      const meat = new Map(RECIPES.map(r => [r.id, this.isMeat(r)]));
+      const prevAny = new Set(), prevAt = new Map();
+      prev?.days.forEach(d => d.meals.forEach(ml => { prevAny.add(ml.recipeId); prevAt.set(d.dow + ml.slot, ml.recipeId); }));
+      const used = new Map();
+      const days = Array.from({ length: 7 }, (_, dw) => {
+        const pd = plan?.days[dw], training = pd?.kind === 'workout';
+        const targetKcal = base.base + (training && this.goals().bonus ? Math.round((pd.estKcal || 0) * .5) : 0);
+        const today = new Set();
+        let dayMeat = false;
+        const meals = MEAL_SLOTS.map(s => {
+          const pool = pools[s.type]; if (!pool.length) return { slot: s.k, recipeId: null, factor: 1 };
+          const slotKcal = targetKcal * s.share, slotBudget = bud.perDay ? bud.perDay * s.share : 0;
+          const main = s.type === 'lunch' || s.type === 'dinner';
+          // Pontszám (kisebb a jobb): ismétlés + véletlen + eltérés az előző héttől + költség + húsos fogás előnye
+          const score = r => (used.get(r.id) || 0) * 1.5 + (today.has(r.id) ? 10 : 0) + rand() * 1.2
+            + (prevAt.get(dw + s.k) === r.id ? 1.5 : prevAny.has(r.id) ? .4 : 0)
+            + (slotBudget ? 3 * Math.max(0, this.recipeCost(r, this.fitFactor(r, slotKcal)) / slotBudget - .9) : 0)
+            + (wantMeat && main && !dayMeat && meat.get(r.id) ? (s.type === 'dinner' ? -4 : -2.5) : 0);
+          const r = shuffle(pool, rand).map(x => [x, score(x)]).sort((a, b) => a[1] - b[1])[0][0];
+          used.set(r.id, (used.get(r.id) || 0) + 1); today.add(r.id);
+          if (meat.get(r.id)) dayMeat = true;
+          return { slot: s.k, recipeId: r.id, factor: this.fitFactor(r, slotKcal) };
+        });
+        return { dow: dw, targetKcal, training, meals };
       });
-      return { dow: dw, targetKcal, training, meals };
+      const out = { id: uid('mp'), createdAt: new Date().toISOString(), seed, servings: this.servings(), missing, days, budget: { mode: bud.mode, perDay: bud.perDay } };
+      if (bud.perDay) this.fitBudget(out, pools, bud.perDay * 7, rand, wantMeat, meat);
+      return out;
     });
-    const out = { id: uid('mp'), createdAt: new Date().toISOString(), seed, servings: p.householdSize, missing, days, budget: { mode: bud.mode, perDay: bud.perDay } };
-    if (bud.perDay) this.fitBudget(out, pools, bud.perDay * 7);
-    return out;
   },
-  /* Keretbe illesztés: amíg az 1 főre jutó heti költség a keret fölött van, mohón a legnagyobb
-     megtakarítást hozó cserét hajtjuk végre (a gyakran ismétlődő receptek enyhe büntetést kapnak). */
-  fitBudget(plan, pools, limit) {
+  /* Keretbe illesztés: amíg az 1 főre jutó heti költség a keret fölött van, a legnagyobb megtakarítást hozó
+     cserék közül (véletlenszerűen a 3 legjobb egyikét) hajtjuk végre. A gyakori recept büntetést kap,
+     és ha lehet, minden napon megmarad legalább egy húsos fogás. */
+  fitBudget(plan, pools, limit, rand = Math.random, wantMeat = false, meat = new Map()) {
     let total = this.planCost(plan).week;
-    for (let it = 0; it < 120 && total > limit; it++) {
+    for (let it = 0; it < 150 && total > limit; it++) {
       const usage = new Map(); plan.days.forEach(d => d.meals.forEach(ml => usage.set(ml.recipeId, (usage.get(ml.recipeId) || 0) + 1)));
-      let best = null;
+      const cands = [];
       plan.days.forEach(d => {
-        const todayIds = new Set(d.meals.map(x => x.recipeId));
+        const todayIds = new Set(d.meals.map(x => x.recipeId)), meatCount = d.meals.filter(x => meat.get(x.recipeId)).length;
         d.meals.forEach(ml => {
           const s = SLOTMAP[ml.slot], cur = RECIPES.find(x => x.id === ml.recipeId); if (!cur) return;
           const kcal = d.targetKcal * s.share, cc = this.recipeCost(cur, ml.factor);
           pools[s.type].forEach(r => {
             if (todayIds.has(r.id)) return;
-            const f = this.fitFactor(r, kcal), save = cc - this.recipeCost(r, f), eff = save - 45 * (usage.get(r.id) || 0);
-            if (save > 1 && (!best || eff > best.eff)) best = { ml, r, f, save, eff };
+            const f = this.fitFactor(r, kcal), save = cc - this.recipeCost(r, f);
+            if (save <= 1) return;
+            let eff = save - 60 * (usage.get(r.id) || 0);
+            if (wantMeat && meat.get(cur.id) && !meat.get(r.id) && meatCount === 1) eff -= 300;
+            if (wantMeat && !meat.get(cur.id) && meat.get(r.id) && meatCount === 0) eff += 120;
+            cands.push({ ml, r, f, save, eff });
           });
         });
       });
-      if (!best) break;
-      best.ml.recipeId = best.r.id; best.ml.factor = best.f; total -= best.save;
+      if (!cands.length) break;
+      cands.sort((a, b) => b.eff - a.eff);
+      const pick = cands[Math.floor(rand() * Math.min(3, cands.length))];
+      pick.ml.recipeId = pick.r.id; pick.ml.factor = pick.f; total -= pick.save;
     }
   },
   getMealPlan() { const m = this.M(); if (!m.plan && Profile.exists()) { m.plan = this.generateMealPlan(1); this.saveM(m); } return m.plan; },
-  regenerateMealPlan(bump = true) { const m = this.M(); m.plan = this.generateMealPlan(bump ? (m.plan?.seed || 0) + 1 : 1); m.checked = {}; this.saveM(m); return m.plan; },
-  swapMeal(dw, slot) {
-    const m = this.M(), day = m.plan.days[dw], meal = day.meals.find(x => x.slot === slot), s = SLOTMAP[slot];
-    const kcal = day.targetKcal * s.share, bud = this.budget();
-    let pool = RECIPES.filter(r => r.slot === s.type && this.recipeAllowed(r) && r.id !== meal.recipeId);
-    if (!pool.length) return false;
-    if (bud.perDay) {
-      // Csak olyan receptre cserélünk, amellyel a heti étrend a kereten belül marad; ha nincs ilyen, a legolcsóbbra
-      const cur = RECIPES.find(x => x.id === meal.recipeId), cost = r => this.recipeCost(r, this.fitFactor(r, kcal));
-      const head = bud.perDay * 7 - this.planCost(m.plan).week + (cur ? this.recipeCost(cur, meal.factor) : 0);
-      const fits = pool.filter(r => cost(r) <= head);
-      pool = fits.length ? fits : [pool.reduce((a, b) => cost(a) <= cost(b) ? a : b)];
+  /* Újragenerálás: több jelöltet készítünk, és azt tartjuk meg, amelyik a legjobban eltér az előzőtől */
+  regenerateMealPlan(bump = true) {
+    const m = this.M(), prev = bump ? m.plan : null;
+    let seed = bump ? (m.plan?.seed || 0) + 1 : 1, best = null;
+    const same = pl => prev ? sum(pl.days.map((d, i) => d.meals.filter((ml, j) => prev.days[i]?.meals[j]?.recipeId === ml.recipeId).length)) : 0;
+    for (let k = 0; k < (prev ? 5 : 1); k++, seed++) {
+      const pl = this.generateMealPlan(seed, prev), sc = same(pl);
+      if (!best || sc < best.sc) best = { pl, sc };
+      if (sc <= 4) break;
     }
-    const r = pool[Math.floor(Math.random() * pool.length)];
-    meal.recipeId = r.id; meal.factor = this.fitFactor(r, kcal);
-    this.saveM(m); return true;
+    m.plan = best.pl; m.checked = {}; this.saveM(m); return m.plan;
+  },
+  swapMeal(dw, slot) {
+    return this.cached(() => {
+      const m = this.M(), day = m.plan.days[dw], meal = day.meals.find(x => x.slot === slot), s = SLOTMAP[slot];
+      const kcal = day.targetKcal * s.share, bud = this.budget();
+      let pool = RECIPES.filter(r => r.slot === s.type && this.recipeAllowed(r) && r.id !== meal.recipeId);
+      if (!pool.length) return false;
+      if (bud.perDay) {
+        // Csak olyan receptre cserélünk, amellyel a heti étrend a kereten belül marad; ha nincs ilyen, a legolcsóbbra
+        const cur = RECIPES.find(x => x.id === meal.recipeId), cost = r => this.recipeCost(r, this.fitFactor(r, kcal));
+        const head = bud.perDay * 7 - this.planCost(m.plan).week + (cur ? this.recipeCost(cur, meal.factor) : 0);
+        const fits = pool.filter(r => cost(r) <= head);
+        pool = fits.length ? fits : [pool.reduce((a, b) => cost(a) <= cost(b) ? a : b)];
+      }
+      const r = pool[Math.floor(Math.random() * pool.length)];
+      meal.recipeId = r.id; meal.factor = this.fitFactor(r, kcal);
+      this.saveM(m); return true;
+    });
   },
   /* ---------- Bevásárlólista: összevonás élelmiszerenként, becsült árral ---------- */
   shoppingList() {
-    const plan = this.getMealPlan(), servings = Profile.get().householdSize || 1, agg = {};
+    const plan = this.getMealPlan(), servings = this.servings(), agg = {};
     plan.days.forEach(d => d.meals.forEach(ml => {
       const r = RECIPES.find(x => x.id === ml.recipeId); if (!r) return;
       r.ing.forEach(([id, g]) => { agg[id] = (agg[id] || 0) + this.scaleG(g, ml.factor) * servings; });
@@ -2120,7 +2230,7 @@ function nutriSummaryHTML(k, compact = false) {
     <div class="macro-legend">${ml('Fehérje', 'var(--protein)', tot.p, t.g.p)}${ml('Szénhidrát', 'var(--carb)', tot.c, t.g.c)}${ml('Zsír', 'var(--fat)', tot.f, t.g.f)}</div></div>
     <div style="margin-top:16px"><div class="row between small" style="margin-bottom:6px"><span><b class="num">${fmt(tot.kcal)}</b> <span class="muted">/ ${fmt(t.kcal)} kcal</span></span><span class="${left < 0 ? 'danger' : 'green'}">${left >= 0 ? `${fmt(left)} kcal maradt` : `${fmt(-left)} kcal túllépés`}</span></div>
     <div class="bar ${pct > 1.05 ? 'over' : ''}"><i style="width:${clamp(pct * 100, 0, 100)}%"></i></div>
-    <div class="row wrap tiny muted" style="margin-top:8px;gap:8px">${t.training ? `<span class="tag green">${icon('dumbbell', 'xs')} Edzésnap</span>` : `<span class="tag">${icon('leaf', 'xs')} Pihenőnap</span>`}${t.bonus ? `<span class="tag warn">${icon('flame', 'xs')} +${t.bonus} kcal edzésbónusz</span>` : ''}<span>F ${fmt(t.pct.p, 1)}% · Sz ${fmt(t.pct.c, 1)}% · Zs ${fmt(t.pct.f, 1)}%</span></div></div>`;
+    <div class="row wrap tiny muted" style="margin-top:8px;gap:8px">${t.training ? `<span class="tag green">${icon('dumbbell', 'xs')} Edzésnap</span>` : `<span class="tag">${icon('leaf', 'xs')} Pihenőnap</span>`}${t.bonus ? `<span class="tag warn">${icon('flame', 'xs')} +${t.bonus} kcal edzésbónusz</span>` : ''}${t.custom ? `<span class="tag blue">${t.kcalMode === 'manual' ? 'Kézi cél' : `Korrekció ${t.kcalAdj > 0 ? '+' : ''}${fmt(t.kcalAdj)} kcal`}</span>` : ''}${t.macroCustom ? '<span class="tag blue">Egyéni makrók</span>' : ''}<span>F ${fmt(t.pct.p, 1)}% · Sz ${fmt(t.pct.c, 1)}% · Zs ${fmt(t.pct.f, 1)}%</span></div></div>`;
 }
 
 /* ---------- Étel hozzáadása / szerkesztése lap ---------- */
@@ -2186,6 +2296,83 @@ function customFoodSheet(k = null, meal = null) {
   };
 }
 
+/* ---------- Kalóriacél és makróarány szerkesztése ---------- */
+function goalsSheet() {
+  const p = Profile.get(), kg = Profile.currentWeight();
+  const st = Nutri.goals();
+  const auto = Nutri.baseTargets(p, Object.assign({}, st, { kcalMode: 'auto', kcalAdj: 0 })).autoBase;
+  const autoPct = () => Nutri.macroGrams(st.kcalMode === 'manual' ? st.kcal || auto : auto + st.kcalAdj, p, false, { macroMode: 'auto' }, kg).pct;
+  if (!st.pct) { const a = autoPct(); st.pct = { p: Math.round(a.p), c: Math.round(a.c), f: 0 }; st.pct.f = 100 - st.pct.p - st.pct.c; }
+  if (!st.kcal) st.kcal = auto + (st.kcalAdj || 0);
+  const s = UI.sheet({ title: 'Kalóriacél és makrók', html: '<div id="gs"></div>' });
+  const base = () => st.kcalMode === 'manual' ? st.kcal : Math.max(1000, auto + st.kcalAdj);
+  const slider = (k, name, color) => `<div class="mslide"><div class="row between small"><span><i class="dot" style="background:${color}"></i>${name}</span><b class="num">${st.pct[k]}%</b></div>
+    <input type="range" min="5" max="70" step="1" value="${st.pct[k]}" data-mac="${k}" aria-label="${name} aránya" style="--p:${(st.pct[k] - 5) / 65 * 100}%"></div>`;
+  const prevHTML = () => {
+    const kcal = base(), m = Nutri.macroGrams(kcal, p, false, st, kg), gkg = m.g.p / kg;
+    const warn = gkg < 1.2 ? `A fehérje ${fmt(gkg, 1)} g/ttkg – ez kevés, izomvesztést okozhat (ajánlott 1,6–2,2).` : gkg > 2.6 ? `A fehérje ${fmt(gkg, 1)} g/ttkg – ennél több már nem hoz pluszt.` : '';
+    const lowK = kcal < (p.sex === 'female' ? 1200 : 1500) ? `${fmt(kcal)} kcal nagyon alacsony – tartósan csak szakember felügyeletével.` : '';
+    return `<div class="card pad-s" style="margin-top:14px"><div class="day-label">Pihenőnapi cél${st.bonus ? ' (edzésnapon + bónusz)' : ''}</div>
+        <h3 style="margin:4px 0 8px">${fmt(kcal)} kcal</h3>
+        <div class="row wrap" style="gap:6px"><span class="tag blue">F ${m.g.p} g · ${fmt(m.pct.p, 1)}%</span><span class="tag green">Sz ${m.g.c} g · ${fmt(m.pct.c, 1)}%</span><span class="tag warn">Zs ${m.g.f} g · ${fmt(m.pct.f, 1)}%</span></div>
+        <div class="tiny muted" style="margin-top:6px">Fehérje: ${fmt(gkg, 1)} g / testsúlykg</div></div>
+      ${warn || lowK ? `<p class="small" style="margin-top:10px;color:var(--warn)">${[lowK, warn].filter(Boolean).join(' ')}</p>` : ''}`;
+  };
+  // Csúszka / beírás közben csak az értékek és az előnézet frissül (a teljes újrarajzolás megszakítaná a húzást)
+  const refresh = () => {
+    ['p', 'c', 'f'].forEach(k => { const el = $(`[data-mac="${k}"]`, s.el); if (!el) return; el.value = st.pct[k]; el.style.setProperty('--p', `${(st.pct[k] - 5) / 65 * 100}%`); el.closest('.mslide').querySelector('b').textContent = `${st.pct[k]}%`; });
+    $$('[data-preset]', s.el).forEach(b => { const v = Nutri.MACRO_PRESETS[b.dataset.preset]; b.classList.toggle('on', st.pct.p === v.p && st.pct.c === v.c); });
+    $('#gs-prev', s.el).innerHTML = prevHTML();
+  };
+  const draw = () => {
+    $('#gs', s.el).innerHTML = `<h4 style="margin-bottom:8px">Napi kalóriacél</h4>
+      <div class="seg" role="radiogroup" aria-label="Kalóriacél módja"><button data-km="auto" class="${st.kcalMode === 'auto' ? 'on' : ''}">Automatikus</button><button data-km="manual" class="${st.kcalMode === 'manual' ? 'on' : ''}">Kézi</button></div>
+      ${st.kcalMode === 'auto' ? `<div class="kv" style="margin-top:10px"><span>Számított cél (${LABELS.goalShort[p.goal]})</span><b>${fmt(auto)} kcal</b></div>
+        <div class="row between" style="margin-top:6px"><span class="small">Korrekció</span><div class="stepper"><button type="button" class="btn icon" data-adj="-50" aria-label="50 kcal-lal kevesebb">${icon('minus')}</button><div class="val num" style="min-width:100px;font-size:20px">${st.kcalAdj > 0 ? '+' : ''}${fmt(st.kcalAdj)} kcal</div><button type="button" class="btn icon" data-adj="50" aria-label="50 kcal-lal több">${icon('plus')}</button></div></div>
+        <div class="row wrap" style="gap:6px;margin-top:8px">${[-300, -200, -100, 0, 100, 200, 300].map(v => `<button class="chip ${st.kcalAdj === v ? 'on' : ''}" data-adjset="${v}">${v > 0 ? '+' : ''}${v}</button>`).join('')}</div>`
+      : `<div class="field" style="margin-top:10px"><label for="gs-k">Napi cél (kcal)</label><input class="input" id="gs-k" type="number" inputmode="numeric" step="10" min="1000" max="6000" value="${st.kcal}"></div><div class="tiny muted" style="margin-top:4px">A számított érték ${fmt(auto)} kcal lenne.</div>`}
+      <div class="kv" style="margin-top:10px"><span>Edzésnapon +50% az elégetett kalóriából</span><button class="chip ${st.bonus ? 'on' : ''}" id="gs-bonus">${st.bonus ? 'Be' : 'Ki'}</button></div>
+      <h4 style="margin:18px 0 8px">Makróarány</h4>
+      <div class="seg" role="radiogroup" aria-label="Makróarány módja"><button data-mm="auto" class="${st.macroMode === 'auto' ? 'on' : ''}">Cél szerint</button><button data-mm="custom" class="${st.macroMode === 'custom' ? 'on' : ''}">Egyéni</button></div>
+      ${st.macroMode === 'custom' ? `<div class="row wrap" style="gap:6px;margin:10px 0 4px">${Object.entries(Nutri.MACRO_PRESETS).map(([k, v]) => `<button class="chip ${st.pct.p === v.p && st.pct.c === v.c ? 'on' : ''}" data-preset="${k}">${v.name}</button>`).join('')}</div>
+        ${slider('p', 'Fehérje', 'var(--protein)')}${slider('c', 'Szénhidrát', 'var(--carb)')}${slider('f', 'Zsír', 'var(--fat)')}`
+      : `<p class="small muted" style="margin-top:8px">A célodhoz igazított arány; edzésnapon több szénhidrát, a fehérje 1,6–2,2 g/ttkg között tartva.</p>`}
+      <div id="gs-prev">${prevHTML()}</div>
+      <div class="errmsg" id="gs-err" style="margin:8px 0"></div>
+      <div class="row" style="margin-top:6px"><button class="btn grow" id="gs-reset">${icon('refresh', 'sm')} Alapértékek</button><button class="btn primary grow" id="gs-save">${icon('check', 'sm')} Mentés</button></div>
+      <p class="tiny muted" style="margin-top:8px">Mentés után a heti étrend receptjei megmaradnak, csak az adagok igazodnak az új célhoz.</p>`;
+  };
+  // Csúszkák: az egyik változtatásakor a másik kettő arányosan igazodik, hogy az összeg 100% maradjon
+  const balance = (k, v) => {
+    const others = ['p', 'c', 'f'].filter(x => x !== k), rest = 100 - v, cur = others.reduce((t, x) => t + st.pct[x], 0) || 1;
+    st.pct[k] = v;
+    let a = Math.max(5, Math.round(st.pct[others[0]] / cur * rest)); let b = rest - a;
+    if (b < 5) { b = 5; a = rest - 5; }
+    st.pct[others[0]] = a; st.pct[others[1]] = b;
+  };
+  draw();
+  s.el.addEventListener('input', e => {
+    if (e.target.dataset.mac) { balance(e.target.dataset.mac, +e.target.value); return refresh(); }
+    if (e.target.id === 'gs-k') { const v = num(e.target.value); if (v) { st.kcal = Math.round(v); refresh(); } }
+  });
+  s.el.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.km) { st.kcalMode = t.dataset.km; if (st.kcalMode === 'manual') st.kcal = base(); return draw(); }
+    if (t.dataset.adj) { st.kcalAdj = clamp(st.kcalAdj + +t.dataset.adj, -1000, 1000); return draw(); }
+    if (t.dataset.adjset !== undefined) { st.kcalAdj = +t.dataset.adjset; return draw(); }
+    if (t.dataset.mm) { st.macroMode = t.dataset.mm; return draw(); }
+    if (t.dataset.preset) { const v = Nutri.MACRO_PRESETS[t.dataset.preset]; st.pct = { p: v.p, c: v.c, f: v.f }; return draw(); }
+    if (t.id === 'gs-bonus') { st.bonus = !st.bonus; return draw(); }
+    if (t.id === 'gs-reset') { Object.assign(st, { kcalMode: 'auto', kcalAdj: 0, kcal: auto, bonus: true, macroMode: 'auto' }); const a = autoPct(); st.pct = { p: Math.round(a.p), c: Math.round(a.c), f: 100 - Math.round(a.p) - Math.round(a.c) }; return draw(); }
+    if (t.id === 'gs-save') {
+      const err = st.kcalMode === 'manual' && !(st.kcal >= 1000 && st.kcal <= 6000) ? 'A kézi cél 1000 és 6000 kcal között lehet.' : st.macroMode === 'custom' && st.pct.p + st.pct.c + st.pct.f !== 100 ? 'A makrók összege 100% legyen.' : '';
+      if (err) { $('#gs-err', s.el).textContent = err; return; }
+      Nutri.saveGoals({ kcalMode: st.kcalMode, kcalAdj: st.kcalMode === 'auto' ? st.kcalAdj : 0, kcal: st.kcalMode === 'manual' ? st.kcal : null, bonus: st.bonus, macroMode: st.macroMode, pct: st.macroMode === 'custom' ? st.pct : null });
+      s.close(); UI.toast('Célok mentve – az étrend adagjai igazodtak'); Router.render();
+    }
+  });
+}
+
 /* =========================================================================
    OLDAL: Táplálkozás – napi nézet (#/nutrition/YYYY-MM-DD)
    ========================================================================= */
@@ -2206,7 +2393,7 @@ Router.register('nutrition', {
       <div class="date-nav"><button class="btn sm icon ghost" data-day="-1" aria-label="Előző nap">${icon('chevL', 'sm')}</button><span class="d">${isToday ? 'Ma' : fmtDate(k)}</span><button class="btn sm icon ghost" data-day="1" aria-label="Következő nap" ${isToday ? 'disabled' : ''}>${icon('chevR', 'sm')}</button></div></div>
       <div class="grid two" style="align-items:start">
         <div class="col" style="gap:14px">
-          <div class="card glow anim-in"><div class="card-h"><div class="ttl"><div class="ico-badge green">${icon('target', 'sm')}</div>Napi összesítés</div><button class="btn sm ghost" id="how">${icon('info', 'sm')} Számítás</button></div>${nutriSummaryHTML(k)}</div>
+          <div class="card glow anim-in"><div class="card-h"><div class="ttl"><div class="ico-badge green">${icon('target', 'sm')}</div>Napi összesítés</div><div class="row" style="gap:6px"><button class="btn sm icon ghost" id="how" aria-label="Így számolunk" title="Így számolunk">${icon('info', 'sm')}</button><button class="btn sm" id="goals">${icon('edit', 'sm')} Célok</button></div></div>${nutriSummaryHTML(k)}</div>
           <div class="card anim-in" style="--i:1"><div class="card-h"><div class="ttl"><div class="ico-badge purple">${icon('sparkle', 'sm')}</div>Táplálkozási tanácsok</div>${showAdvice ? '' : `<button class="btn sm" id="gen-adv">Tanács most</button>`}</div>
             ${showAdvice ? Nutri.advice(k).map(a => `<div class="advice ${a.type}"><div class="ico-badge ${a.type === 'good' ? 'green' : a.type === 'warn' ? 'warn' : ''}" style="width:32px;height:32px">${icon(a.ic, 'sm')}</div><div>${a.text}</div></div>`).join('') : `<p class="muted small">A napi tanácsokat este 19 órától automatikusan megkapod, vagy kérd most a gombbal.</p>`}</div>
         </div>
@@ -2219,6 +2406,7 @@ Router.register('nutrition', {
       const en = e.target.closest('[data-entry]'); if (en) return foodSheet(k, null, d.entries.find(x => x.id === en.dataset.entry));
       if (e.target.closest('#gen-adv')) { const n = Nutri.N(); (n.days[k] || (n.days[k] = { entries: [] })).adviceOpen = true; Nutri.saveN(n); return Router.render(); }
       if (e.target.closest('#add-custom')) return customFoodSheet();
+      if (e.target.closest('#goals')) return goalsSheet();
       if (e.target.closest('#how')) {
         const p = Profile.get();
         UI.sheet({ title: 'Így számolunk', html: `<div class="kv"><span>Testsúly (legutóbbi mérés)</span><b>${fmt(t.kg, 1)} kg</b></div>
@@ -2226,12 +2414,14 @@ Router.register('nutrition', {
           <div class="kv"><span>Aktivitási szorzó (${p.daysPerWeek} edzésnap/hét)</span><b>× ${t.pal}</b></div>
           <div class="kv"><span>TDEE</span><b>${fmt(t.tdee)} kcal</b></div>
           <div class="kv"><span>Cél szerinti korrekció (${LABELS.goalShort[p.goal]})</span><b>${t.adj > 0 ? '+' : ''}${fmt(t.adj)} kcal</b></div>
-          <div class="kv"><span>Napi alapcél</span><b>${fmt(t.base)} kcal</b></div>
-          <div class="kv"><span>Mai edzés égetése (becslés) × 50%</span><b>+${fmt(t.bonus)} kcal</b></div>
+          <div class="kv"><span>Számított alapcél</span><b>${fmt(t.autoBase)} kcal</b></div>
+          ${t.kcalMode === 'manual' ? `<div class="kv"><span>Kézi napi cél</span><b>${fmt(t.base)} kcal</b></div>` : t.kcalAdj ? `<div class="kv"><span>Saját korrekció</span><b>${t.kcalAdj > 0 ? '+' : ''}${fmt(t.kcalAdj)} kcal</b></div>` : ''}
+          <div class="kv"><span>Mai edzés égetése (becslés) × 50%</span><b>${t.bonusOn ? `+${fmt(t.bonus)} kcal` : 'kikapcsolva'}</b></div>
           <div class="divider"></div><div class="kv"><span><b>Mai cél</b></span><b class="green">${fmt(t.kcal)} kcal</b></div>
-          <div class="kv"><span>Makrók (${t.training ? 'edzésnap' : 'pihenőnap'})</span><b>F ${fmt(t.pct.p, 1)}% · Sz ${fmt(t.pct.c, 1)}% · Zs ${fmt(t.pct.f, 1)}%</b></div>
+          <div class="kv"><span>Makrók (${t.macroCustom ? 'egyéni arány' : t.training ? 'edzésnap' : 'pihenőnap'})</span><b>F ${fmt(t.pct.p, 1)}% · Sz ${fmt(t.pct.c, 1)}% · Zs ${fmt(t.pct.f, 1)}%</b></div>
           <div class="kv"><span>Fehérje</span><b>${t.g.p} g (${fmt(t.g.p / t.kg, 1)} g/kg)</b></div>
-          <p class="tiny muted" style="margin-top:10px">Az aktivitási szorzó már tartalmazza az átlagos heti edzésmennyiséget, ezért az aznapi edzés égetésének csak a felét adjuk hozzá. Edzésnapon több fehérje és szénhidrát, pihenőnapon több zsír fér bele.</p>` });
+          <p class="tiny muted" style="margin-top:10px">Az aktivitási szorzó már tartalmazza az átlagos heti edzésmennyiséget, ezért az aznapi edzés égetésének csak a felét adjuk hozzá. Edzésnapon több fehérje és szénhidrát, pihenőnapon több zsír fér bele.</p>
+          <button class="btn primary block" id="how-goals" style="margin-top:12px">${icon('edit', 'sm')} Kalóriacél és makrók módosítása</button>` }).el.addEventListener('click', ev => { if (ev.target.closest('#how-goals')) { document.querySelectorAll('.backdrop').forEach(b => b.remove()); goalsSheet(); } });
       }
     };
   },
@@ -2241,14 +2431,15 @@ Router.register('nutrition', {
 function recipeSheet(dw, slot) {
   const plan = Nutri.getMealPlan(), ml = plan.days[dw].meals.find(m => m.slot === slot), r = RECIPES.find(x => x.id === ml.recipeId);
   if (!r) return;
-  const hh = Profile.get().householdSize || 1;
+  const hh = Nutri.servings();
   let people = hh;
+  const peopleOpts = [...new Set([1, 2, 3, 4, hh])].sort((a, b) => a - b);
   const s = UI.sheet({ title: r.name, html: `<div class="row" style="margin-bottom:12px"><svg class="art" viewBox="0 0 80 80" width="64" height="64" aria-hidden="true">${ART['meal_' + slot]}</svg><div class="grow"><div class="day-label">${DAYS[dw]} · ${SLOTMAP[slot].name}</div><div class="row wrap" style="gap:6px;margin-top:6px"><span class="tag">${icon('clock', 'xs')} ${r.min} perc</span><span class="tag warn">${Math.round(Nutri.recipeMacros(r, ml.factor).kcal)} kcal / fő</span><span class="tag">~${Nutri.ftText(Nutri.recipeCost(r, ml.factor))} / fő</span></div></div></div>
     <div id="rc"></div>` });
   const draw = () => {
     const m = Nutri.recipeMacros(r, ml.factor);
     $('#rc', s.el).innerHTML = `<div class="stats card pad-s" style="margin-bottom:14px"><div class="stat"><span class="v" style="color:var(--protein)">${Math.round(m.p)}</span><span class="l">fehérje g/fő</span></div><div class="stat"><span class="v" style="color:var(--carb)">${Math.round(m.c)}</span><span class="l">szénh. g/fő</span></div><div class="stat"><span class="v" style="color:var(--fat)">${Math.round(m.f)}</span><span class="l">zsír g/fő</span></div></div>
-      <div class="row between" style="margin-bottom:6px"><h4>Hozzávalók <span class="muted small" style="font-weight:600">· ~${Nutri.ftText(Nutri.recipeCost(r, ml.factor) * people)}</span></h4><div class="seg">${[...new Set([1, hh])].map(n => `<button data-pp="${n}" class="${n === people ? 'on' : ''}">${n} főre</button>`).join('')}</div></div>
+      <div class="row between" style="margin-bottom:6px"><h4>Hozzávalók <span class="muted small" style="font-weight:600">· ~${Nutri.ftText(Nutri.recipeCost(r, ml.factor) * people)}</span></h4></div><div class="seg" style="margin-bottom:8px" role="radiogroup" aria-label="Adagok">${peopleOpts.map(n => `<button data-pp="${n}" role="radio" aria-checked="${n === people}" class="${n === people ? 'on' : ''}">${n} fő</button>`).join('')}</div>
       ${r.ing.map(([id, g]) => { const f = Nutri.food(id); return `<div class="ing"><span>${esc(f?.name || id)}</span><b class="num">${f ? Nutri.qtyText(f, Nutri.scaleG(g, ml.factor) * people) : ''}</b></div>`; }).join('')}
       <h4 style="margin:16px 0 8px">Elkészítés</h4><ol class="steps">${r.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
       <div class="row" style="margin-top:14px"><button class="btn grow" id="r-swap">${icon('swap', 'sm')} Csere</button><button class="btn primary grow" id="r-log">${icon('plus', 'sm')} Mai naplóba</button></div>`;
@@ -2289,22 +2480,24 @@ Router.register('meals', {
     const dw = params[0] !== undefined && /^[0-6]$/.test(params[0]) ? +params[0] : td, day = plan.days[dw];
     const tot = { kcal: 0, p: 0, c: 0, f: 0 };
     day.meals.forEach(ml => { const r = RECIPES.find(x => x.id === ml.recipeId); if (r) { const m = Nutri.recipeMacros(r, ml.factor); ['kcal', 'p', 'c', 'f'].forEach(x => tot[x] += m[x]); } });
-    const outdated = plan.servings !== p.householdSize;
-    const bud = Nutri.budget(p), pc = Nutri.planCost(plan), hh = p.householdSize || 1, weekCost = pc.week * hh;
+    const hh = Nutri.servings(), servOpts = [...new Set([1, 2, 3, 4, hh])].sort((a, b) => a - b);
+    const bud = Nutri.budget(p), pc = Nutri.cached(() => Nutri.planCost(plan)), weekCost = pc.week * hh;
+    const showMeat = !Nutri.dietBlocked(p).flags.has('M'), meatDays = showMeat ? Nutri.cached(() => Nutri.meatDays(plan)) : 0;
     const over = bud.weekly && weekCost > bud.weekly * 1.005, ratio = bud.weekly ? weekCost / bud.weekly : 0;
     const budgetCard = `<div class="card anim-in" style="margin-bottom:14px" id="budget-card"><div class="row between wrap" style="gap:10px">
         <div><div class="day-label">${icon('cart', 'xs')} Költségkeret · ${esc(bud.name)}</div>
           <h3 style="margin-top:4px">~${Nutri.ftText(weekCost)} <span class="muted" style="font-size:14px;font-weight:600">/ hét · ${hh} fő</span></h3>
-          <div class="small muted">${bud.weekly ? `Keret: ${Nutri.ftText(bud.weekly)} / hét (~${Nutri.ftText(bud.perDay)} / fő / nap)` : 'Nincs megadott keret – a változatosság az elsődleges.'} · átlag ~${Nutri.ftText(pc.week / 7)} / fő / nap</div></div>
+          <div class="small muted">${bud.weekly ? `Keret: ${Nutri.ftText(bud.weekly)} / hét (~${Nutri.ftText(bud.perDay)} / fő / nap)` : 'Nincs megadott keret – a változatosság az elsődleges.'} · átlag ~${Nutri.ftText(pc.week / 7)} / fő / nap${showMeat ? ` · hús ${meatDays} / 7 napon` : ''}</div></div>
         ${bud.weekly ? `<span class="tag ${over ? 'danger' : 'green'}">${over ? `${icon('alert', 'xs')} ${Nutri.ftText(weekCost - bud.weekly)} a keret fölött` : `${icon('check', 'xs')} kereten belül`}</span>` : ''}</div>
       ${bud.weekly ? `<div class="bar thin ${over ? 'over' : ''}" style="margin-top:10px"><i style="width:${Math.min(100, ratio * 100)}%"></i></div>` : ''}
       <div class="seg budget-seg" role="radiogroup" aria-label="Költségkeret">${Object.entries(BUDGETS).map(([k, b]) => `<button data-budget="${k}" role="radio" aria-checked="${bud.mode === k}" class="${bud.mode === k ? 'on' : ''}">${b.name}<small>${b.perDay ? `~${fmt(b.perDay)} Ft/fő/nap` : k === 'custom' ? (bud.customWeekly ? `${fmt(bud.customWeekly)} Ft/hét` : 'heti összeg') : 'bármi mehet'}</small></button>`).join('')}</div>
       ${over ? `<p class="small" style="margin-top:10px;color:var(--warn)">A kalóriacélod és az étrendi megkötéseid mellett ennyiből nem jön ki a hét – a lehető legolcsóbb recepteket választottam. Emelj a kereten, vagy rögzíts olcsóbb saját ételeket.</p>` : ''}
       <p class="tiny muted" style="margin-top:8px">Becsült hazai szupermarket-árak (2026); a valós ár boltonként és kiszereléstől függően eltérhet.</p></div>`;
-    el.innerHTML = `${subnav('meals')}<div class="page-head"><div><h1>Heti étrendterv</h1><div class="sub">${(p.diet || []).map(d => LABELS.diet[d]).join(', ')} · ${p.householdSize} fő</div></div>
+    el.innerHTML = `${subnav('meals')}<div class="page-head"><div><h1>Heti étrendterv</h1><div class="sub">${[(p.diet || []).map(d => LABELS.diet[d]).filter(Boolean).join(', '), `${hh} főre`].filter(Boolean).join(' · ')}</div></div>
       <button class="btn" id="mp-regen">${icon('refresh', 'sm')} Új étrend</button></div>
       ${plan.missing?.length ? `<div class="card pad-s row" style="margin-bottom:14px;border-color:rgba(255,184,77,.45)">${icon('alert', 'sm')}<span class="small">Az étrendi megkötéseidhez nincs elég recept néhány étkezésnél. Rögzíts saját ételeket a naplóban.</span></div>` : ''}
-      ${outdated ? `<div class="card pad-s row" style="margin-bottom:14px">${icon('info', 'sm')}<span class="small grow">A háztartás mérete megváltozott – a hozzávalók már ${p.householdSize} főre számolódnak.</span></div>` : ''}
+      <div class="card pad-s row between wrap anim-in" style="margin-bottom:14px;gap:10px"><div><div class="day-label">${icon('users', 'xs')} Adagok</div><div class="small muted">Hozzávalók, költség és bevásárlólista ennyi főre</div></div>
+        <div class="seg serv-seg" role="radiogroup" aria-label="Adagok száma">${servOpts.map(n => `<button data-serv="${n}" role="radio" aria-checked="${n === hh}" class="${n === hh ? 'on' : ''}">${n} fő</button>`).join('')}</div></div>
       ${budgetCard}
       <div class="daypick">${plan.days.map(d => `<button data-dw="${d.dow}" class="${d.dow === dw ? 'on' : ''}">${DAYS_SHORT[d.dow]}<small>${d.dow === td ? 'ma' : fmt(d.targetKcal)}</small>${d.training ? '<span class="dot"></span>' : ''}</button>`).join('')}</div>
       <div class="card hl anim-in" style="margin-bottom:14px"><div class="row between wrap"><div><div class="day-label">${DAYS[dw]} ${day.training ? '· edzésnap' : '· pihenőnap'}</div><h2 style="margin-top:4px">${fmt(tot.kcal)} <span class="muted" style="font-size:15px">/ ${fmt(day.targetKcal)} kcal 1 főre</span></h2></div>
@@ -2314,10 +2507,12 @@ Router.register('meals', {
         const m = Nutri.recipeMacros(r, ml.factor);
         return `<div class="card recipe-card anim-in" style="--i:${i}" data-recipe="${ml.slot}" role="button" tabindex="0"><svg class="art" viewBox="0 0 80 80" width="58" height="58" aria-hidden="true">${ART['meal_' + ml.slot]}</svg>
           <div class="grow"><div class="day-label">${s.name}</div><h3 style="margin:3px 0">${esc(r.name)}</h3><div class="fm">${Math.round(m.kcal)} kcal · F ${Math.round(m.p)} · Sz ${Math.round(m.c)} · Zs ${Math.round(m.f)} g · ${r.min} perc · ~${Nutri.ftText(Nutri.recipeCost(r, ml.factor))}/fő</div></div>${icon('chevR', 'sm muted')}</div>`; }).join('')}</div>
-      <a class="btn primary block" href="#/shopping" style="margin-top:16px">${icon('cart', 'sm')} Heti bevásárlólista (${p.householdSize} fő)</a>`;
+      <a class="btn primary block" href="#/shopping" style="margin-top:16px">${icon('cart', 'sm')} Heti bevásárlólista (${hh} fő)</a>`;
     el.onclick = async e => {
       const d = e.target.closest('[data-dw]'); if (d) return Router.go('meals', d.dataset.dw);
       const r = e.target.closest('[data-recipe]'); if (r) return recipeSheet(dw, r.dataset.recipe);
+      const sv = e.target.closest('[data-serv]');
+      if (sv) { if (+sv.dataset.serv !== hh) { Nutri.setServings(+sv.dataset.serv); UI.toast(`Adagok: ${sv.dataset.serv} főre`); Router.render(); } return; }
       const b = e.target.closest('[data-budget]');
       if (b) {
         const mode = b.dataset.budget;
@@ -2515,7 +2710,8 @@ Router.register('profile', {
       <div class="grid two">
         <div class="card anim-in" style="--i:1"><div class="card-h"><div class="ttl"><div class="ico-badge green">${icon('target', 'sm')}</div>Számított értékek</div></div>
           <div class="kv"><span>BMI</span><b>${fmt(bmi, 1)} (${bmiTxt})</b></div><div class="kv"><span>Alapanyagcsere (BMR)</span><b>${fmt(t.bmr)} kcal</b></div>
-          <div class="kv"><span>Teljes energiaigény (TDEE)</span><b>${fmt(t.tdee)} kcal</b></div><div class="kv"><span>Napi kalóriacél</span><b class="green">${fmt(t.base)} kcal</b></div>
+          <div class="kv"><span>Teljes energiaigény (TDEE)</span><b>${fmt(t.tdee)} kcal</b></div><div class="kv"><span>Napi kalóriacél${t.custom ? ` <span class="tag blue">${t.kcalMode === 'manual' ? 'kézi' : 'korrigált'}</span>` : ''}</span><b class="green">${fmt(t.base)} kcal</b></div>
+          <button class="btn sm block" id="pf-goals" style="margin-top:8px">${icon('edit', 'sm')} Kalóriacél és makrók módosítása</button>
           <div class="kv"><span>Célsúly</span><b>${fmt(p.targetWeightKg, 1)} kg</b></div></div>
         <div class="card anim-in" style="--i:2"><div class="card-h"><div class="ttl"><div class="ico-badge">${icon('user', 'sm')}</div>Beállítások</div></div>
           <div class="kv"><span>Edzés</span><b>${p.daysPerWeek} nap/hét</b></div><div class="kv"><span>Típus</span><b style="text-align:right">${p.trainingTypes.map(x => LABELS.types[x]).join(', ')}</b></div>
@@ -2534,6 +2730,7 @@ Router.register('profile', {
       </div>`;
     el.onclick = e => {
       if (e.target.closest('#pf-edit')) return Wizard.open(true);
+      if (e.target.closest('#pf-goals')) return goalsSheet();
       if (e.target.closest('#pf-export')) return DataIO.exportAll();
       if (e.target.closest('#pf-import')) return DataIO.pickImport();
       if (e.target.closest('#pf-reset')) return DataIO.reset();
